@@ -62,6 +62,7 @@ func _run_all() -> void:
 		for u in units.get_all_units():
 			if u["alive"]:
 				spatial.insert(int(u["id"]), u["pos"])
+		units.step_movement(0.1, world, spatial, buildings)
 		combat.step(0.1, t, units, buildings, projectiles, effects, spatial, world, null)
 		projectiles.step(0.1, units, buildings, effects, spatial, world)
 		if world.is_collapsed_bridge_cell(b1.x, b1.y):
