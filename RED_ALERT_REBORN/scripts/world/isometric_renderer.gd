@@ -1220,8 +1220,16 @@ func _draw_naval_unit(
 	var base_hull := Color(0.24, 0.29, 0.35, alpha_m)
 	if render_kind == "naval_sub":
 		base_hull = Color(0.11, 0.16, 0.22, alpha_m)
-	elif str(u.get("faction", "")) != "aegis_alliance":
-		base_hull = Color(0.28, 0.23, 0.22, alpha_m)
+	else:
+		var u_fac: String = str(u.get("faction", ""))
+		var gm_hull: Node = Services.game_manager(self)
+		var base_f: String = (
+			str(gm_hull.call("get_base_faction", u_fac))
+			if gm_hull != null and gm_hull.has_method("get_base_faction")
+			else u_fac
+		)
+		if base_f != "aegis_alliance":
+			base_hull = Color(0.28, 0.23, 0.22, alpha_m)
 	if flash:
 		base_hull = Color(0.96, 0.96, 0.98, alpha_m)
 	elif hp_r <= 0.25:

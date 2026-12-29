@@ -155,7 +155,7 @@ func _gui_input(event: InputEvent) -> void:
 	var jump_pos := Vector2.ZERO
 	var should_jump: bool = false
 	var should_order: bool = false
-	if event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton and event.pressed and event.device != InputEvent.DEVICE_ID_EMULATION:
 		jump_pos = event.position
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			should_order = true

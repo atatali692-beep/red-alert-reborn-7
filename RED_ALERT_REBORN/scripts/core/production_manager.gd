@@ -32,6 +32,12 @@ func get_available_items(tab: String, faction_id: String) -> Array[Dictionary]:
 	var reg: Node = _data_registry if _data_registry != null else Services.data_registry(self)
 	if reg == null:
 		return []
+	var gm: Node = Services.game_manager(self)
+	var base_f: String = (
+		str(gm.call("get_base_faction", faction_id))
+		if gm != null and gm.has_method("get_base_faction")
+		else faction_id
+	)
 	var out: Array[Dictionary] = []
 	var seen_ids: Dictionary = {}
 	if tab == "building" or tab == "defense":
@@ -43,7 +49,7 @@ func get_available_items(tab: String, faction_id: String) -> Array[Dictionary]:
 				continue
 			var d_tab: String = str(d.get("category_tab", "building"))
 			if (
-				str(d.get("faction", "")) == faction_id
+				str(d.get("faction", "")) == base_f
 				and bool(d.get("buildable", false))
 				and d_tab == tab
 			):
@@ -57,7 +63,7 @@ func get_available_items(tab: String, faction_id: String) -> Array[Dictionary]:
 			if seen_ids.has(u_id):
 				continue
 			if (
-				str(u.get("faction", "")) == faction_id
+				str(u.get("faction", "")) == base_f
 				and bool(u.get("buildable", false))
 				and str(u.get("category", "")) == tab
 			):

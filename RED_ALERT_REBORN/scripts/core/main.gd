@@ -622,7 +622,7 @@ func _on_unit_destroyed(uid: int, pos: Vector2, faction: String, category: Strin
 		var is_crushed: bool = bool(u.get("crushed", false))
 		var ang: float = float(u.get("facing", 0.0))
 		var dir_idx: int = int(round(fposmod(ang, TAU) / (TAU / 8.0))) % 8
-		var is_aegis: bool = faction == Services.player_faction(self)
+		var is_aegis: bool = _base_faction_of(faction) == "aegis_alliance"
 		effects.spawn_death_decal(pos, dir_idx, is_aegis, is_crushed)
 
 

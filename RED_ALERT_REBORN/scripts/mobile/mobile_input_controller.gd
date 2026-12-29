@@ -105,6 +105,8 @@ func _handle_touch_drag(ev: InputEventScreenDrag) -> void:
 
 
 func _handle_mouse_button(ev: InputEventMouseButton) -> void:
+	if ev.device == InputEvent.DEVICE_ID_EMULATION:
+		return
 	if ev.button_index == MOUSE_BUTTON_WHEEL_UP and ev.pressed:
 		camera.zoom_by_factor(1.12)
 		return
@@ -127,6 +129,8 @@ func _handle_mouse_button(ev: InputEventMouseButton) -> void:
 
 
 func _handle_mouse_motion(ev: InputEventMouseMotion) -> void:
+	if ev.device == InputEvent.DEVICE_ID_EMULATION:
+		return
 	if ev.button_mask & MOUSE_BUTTON_MASK_MIDDLE or ev.button_mask & MOUSE_BUTTON_MASK_RIGHT:
 		camera.pan_by_screen_delta(ev.relative)
 		return

@@ -425,7 +425,7 @@ func _build_ui(p_world: WorldManager, p_camera: CameraManager) -> void:
 	]
 	for spec in tab_specs:
 		var t_key: String = str(spec[0])
-		var t_btn: Button = _make_btn(str(spec[1]), 36)
+		var t_btn: Button = _make_btn(str(spec[1]), 32)
 		t_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		t_btn.pressed.connect(func() -> void:
 			_active_tab = t_key
@@ -756,7 +756,15 @@ func _process(delta: float) -> void:
 	var pwr: Dictionary = buildings.get_power_balance(player_f)
 	var net_pwr: int = int(pwr["net"])
 	var p_units: int = units.count_alive(player_f)
-	var e_units: int = units.count_alive(enemy_f)
+	var e_units: int = 0
+	var is_ffa: bool = false
+	if gm.has_method("get_ai_commander_ids"):
+		var ai_ids: Array = gm.call("get_ai_commander_ids")
+		is_ffa = ai_ids.size() > 1
+		for aid in ai_ids:
+			e_units += units.count_alive(str(aid))
+	else:
+		e_units = units.count_alive(enemy_f)
 	var credits_val: int = int(gm.get("credits"))
 	var hz_val: int = int(gm.get("sim_hz"))
 	var spd_val: float = float(gm.get("game_speed"))
@@ -840,7 +848,11 @@ func _process(delta: float) -> void:
 
 	if cur_state == GameManagerScript.GameState.VICTORY:
 		_outcome_panel.visible = true
-		var enemy_name: String = str(gm.call("get_faction_display_name", enemy_f)) if gm.has_method("get_faction_display_name") else "Enemy"
+		var enemy_name: String = (
+			"All Rivals"
+			if is_ffa
+			else (str(gm.call("get_faction_display_name", enemy_f)) if gm.has_method("get_faction_display_name") else "Enemy")
+		)
 		var summary_v: String = stats_ref.get_summary_text(player_f, enemy_f) if stats_ref != null else ""
 		_outcome_label.text = "VICTORY — %s Defeated\n\n%s" % [enemy_name, summary_v]
 	elif cur_state == GameManagerScript.GameState.DEFEAT:

@@ -844,9 +844,17 @@ func _spawn_survivors(b: Dictionary, units: UnitManager, world: WorldManager) ->
 	if count <= 0:
 		return 0
 	var fac: String = str(b["faction"])
-	if fac != "aegis_alliance" and fac != "iron_pact":
+	if fac.is_empty() or fac == "neutral":
 		return 0
-	var inf_type: String = "aegis_striker" if fac == "aegis_alliance" else "iron_conscript"
+	var gm: Node = Services.game_manager(self)
+	var base_f: String = (
+		str(gm.call("get_base_faction", fac))
+		if gm != null and gm.has_method("get_base_faction")
+		else fac
+	)
+	if base_f != "aegis_alliance" and base_f != "iron_pact":
+		return 0
+	var inf_type: String = "aegis_striker" if base_f == "aegis_alliance" else "iron_conscript"
 	var spawned: int = 0
 	for _i in range(count):
 		var cell: Vector2i = get_spawn_cell_near(int(b["id"]), world)

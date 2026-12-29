@@ -170,6 +170,10 @@ func step(
 					for b in all_buildings:
 						if not b["alive"] or str(b["faction"]) == faction:
 							continue
+						if str(b["faction"]) == "neutral":
+							var g_fac_b: String = str(b.get("garrison_faction", ""))
+							if g_fac_b.is_empty() or g_fac_b == faction:
+								continue
 						if use_fog and faction == player_f and not fog_ref.is_explored_world(b["pos"]):
 							continue
 						if not u_is_air and w_ref != null and not w_ref.has_line_of_sight(pos, b["pos"]):

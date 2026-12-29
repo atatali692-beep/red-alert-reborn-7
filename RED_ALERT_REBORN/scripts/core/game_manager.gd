@@ -188,6 +188,8 @@ func get_subfaction_id_for_faction(faction_id: String) -> String:
 
 
 func get_team_color_for_faction(faction_id: String) -> Color:
+	if faction_id == "neutral":
+		return Color("#EAB308")
 	var reg: Node = get_node_or_null("/root/DataRegistry")
 	var entry: Dictionary = get_commander_entry(faction_id)
 	var cid: String = ""
