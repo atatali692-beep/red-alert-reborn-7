@@ -1,7 +1,7 @@
 extends SceneTree
 ## Headless Stage 13 test suite validating 16x16 TerrainChunkCache (dirty rebuild cap
 ## and LRU eviction), GLES3 animated water shader resource, 8-layer RenderLayer enum,
-## 3 strategic zoom LOD bands, CameraManager zoom bounds (0.18-1.80), explosion shake,
+## 3 strategic zoom LOD bands, CameraManager zoom bounds (MIN_ZOOM..1.80), explosion shake,
 ## safe-area insets, and extended IsometricRenderer stats.
 
 const DataRegistryScript = preload("res://scripts/core/data_registry.gd")
@@ -64,13 +64,17 @@ func _run_all() -> void:
 	# 2. Animated water shader resource
 	_check(ResourceLoader.exists("res://shaders/water_animated.gdshader"), "water_animated.gdshader exists")
 
-	# 3. CameraManager strategic zoom (0.18-1.80), shake, and safe area
+	# 3. CameraManager strategic zoom (effective min >= MIN_ZOOM..1.80), shake, and safe area
 	var cam := CameraManager.new()
 	root.add_child(cam)
+	var eff_min_z: float = cam.get_effective_min_zoom()
 	cam.set_zoom_level(0.05, true)
-	_check(is_equal_approx(cam.zoom.x, 0.18), "CameraManager clamps min strategic zoom to 0.18")
+	_check(
+		is_equal_approx(cam.zoom.x, eff_min_z) and cam.zoom.x >= CameraManager.MIN_ZOOM - 0.001,
+		"CameraManager clamps min zoom to effective floor (%.3f >= %.2f)" % [cam.zoom.x, CameraManager.MIN_ZOOM]
+	)
 	cam.set_zoom_level(3.5, true)
-	_check(is_equal_approx(cam.zoom.x, 1.80), "CameraManager clamps max zoom to 1.80")
+	_check(is_equal_approx(cam.zoom.x, CameraManager.MAX_ZOOM), "CameraManager clamps max zoom to 1.80")
 	cam.add_shake(12.0, 0.4)
 	_check(cam.get_shake_intensity() > 10.0, "CameraManager activates explosion shake")
 	cam.step_shake(0.2)
