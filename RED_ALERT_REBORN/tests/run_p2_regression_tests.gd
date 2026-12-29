@@ -92,10 +92,10 @@ func _test_save_roundtrip_state(
 	var garr_ok: bool = buildings.garrison_unit(bunker_id, inf_id, units)
 	_assert_true(garr_ok, "Setup garrisoned striker inside civ_bunker_house")
 
-	var tr_id: int = units.spawn_unit("aegis_ifv", Vector2i(8, 20), pf)
+	var tr_id: int = units.spawn_unit("aegis_apc", Vector2i(8, 20), pf)
 	var pass_id: int = units.spawn_unit("aegis_striker", Vector2i(9, 20), pf)
 	var load_ok: bool = units.load_transport(tr_id, pass_id, world)
-	_assert_true(load_ok, "Setup embarked striker inside aegis_ifv")
+	_assert_true(load_ok, "Setup embarked striker inside aegis_apc")
 
 	var air_id: int = units.spawn_unit("iron_mig_striker", Vector2i(18, 12), ef)
 	var air_u: Dictionary = units.get_unit(air_id)
@@ -131,7 +131,7 @@ func _test_save_roundtrip_state(
 	for u in units.get_all_units():
 		if int(u.get("garrisoned_in", -1)) >= 0:
 			found_garr_u = true
-		if str(u["type_id"]) == "aegis_ifv" and (u.get("passengers", []) as Array).size() == 1:
+		if str(u["type_id"]) == "aegis_apc" and (u.get("passengers", []) as Array).size() == 1:
 			found_tr_with_pass = true
 		if int(u.get("inside_transport", -1)) >= 0:
 			found_embarked_u = true
@@ -222,7 +222,7 @@ func _test_ai_filters_and_footprints(
 	)
 
 	units.clear()
-	var tr_p: int = units.spawn_unit("aegis_ifv", Vector2i(10, 20), pf)
+	var tr_p: int = units.spawn_unit("aegis_apc", Vector2i(10, 20), pf)
 	var pass_p: int = units.spawn_unit("aegis_striker", Vector2i(11, 20), pf)
 	units.load_transport(tr_p, pass_p, world)
 	var threat_emb: Dictionary = ai.assess_threat(ef, pf)

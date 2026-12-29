@@ -104,6 +104,7 @@ func spawn_building(
 		"build_unfold_rate": 1.0,
 		"anim_phase": 0.0,
 		"pack_to_unit": str(def.get("pack_to_unit", "")),
+		"is_hq": not str(def.get("pack_to_unit", "")).is_empty(),
 		"is_wall": bool(def.get("is_wall", false)),
 		"is_gate": bool(def.get("is_gate", false)),
 		"gate_open": false,
