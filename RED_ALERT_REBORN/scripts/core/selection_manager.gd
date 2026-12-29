@@ -101,7 +101,7 @@ func handle_tap(world_iso_pos: Vector2, is_double_tap: bool, camera: Camera2D) -
 				units.issue_force_fire_order(uid_ff, ff_dest)
 			effects.spawn_command_ring(ff_dest, true)
 		return
-	elif attack_move_armed and not selected_ids.is_empty():
+	if attack_move_armed and not selected_ids.is_empty():
 		# Contextual Attack-Move command if armed
 		attack_move_armed = false
 		var grid_dest: Vector2 = world.iso_to_grid_accurate(world_iso_pos)

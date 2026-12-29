@@ -254,7 +254,18 @@ func _load_defaults() -> void:
 		"temperate": {
 			"title": "Temperate Valley",
 			"weather": "rain",
-			"tints": {"grass": "#FFFFFF", "dirt": "#FFFFFF", "road": "#FFFFFF", "water": "#FFFFFF", "bridge": "#FFFFFF", "cliff": "#FFFFFF", "ramp": "#FFFFFF", "ore": "#FFFFFF", "gems": "#61FFEE", "shore": "#FFFFFF"},
+			"tints": {
+				"grass": "#FFFFFF",
+				"dirt": "#FFFFFF",
+				"road": "#FFFFFF",
+				"water": "#FFFFFF",
+				"bridge": "#FFFFFF",
+				"cliff": "#FFFFFF",
+				"ramp": "#FFFFFF",
+				"ore": "#FFFFFF",
+				"gems": "#61FFEE",
+				"shore": "#FFFFFF",
+			},
 			"weather_cfg": {"color": "#9DD6F5", "alpha": 0.28, "count": 72, "vel": [-65.0, 320.0], "size": 10.0},
 			"props": [{"id": "oak_tree", "hp": 60, "crushable": true, "flammable": true, "color": "#2E6F3A", "radius": 18.0}],
 		}

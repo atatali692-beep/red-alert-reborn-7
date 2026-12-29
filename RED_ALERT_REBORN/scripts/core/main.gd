@@ -27,11 +27,11 @@ var input_layer: CanvasLayer
 var input_ctrl: MobileInputController
 var hud: HudController
 var menu_overlay: MainMenuOverlay
+var extra_ais: Array[AIManager] = []
 
 var _map_index: int = 0
 var _active_config: Dictionary = {}
 var _match_active: bool = false
-var extra_ais: Array[AIManager] = []
 
 
 func _ready() -> void:

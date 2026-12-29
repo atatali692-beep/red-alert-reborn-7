@@ -209,7 +209,7 @@ func _test_silos_purifier_and_industrial_plant(
 
 	rm.reset(world, 5900, "aegis_alliance", "iron_pact")
 	var harv_id: int = um.spawn_unit("aegis_harvester", Vector2i(13, 11), "aegis_alliance")
-	var hd: Dictionary = rm._ensure_harvester_entry(um.get_unit(harv_id))
+	var hd: Dictionary = rm.call("_ensure_harvester_entry", um.get_unit(harv_id))
 	hd["cargo"] = 400.0
 	hd["state"] = "unloading"
 	hd["drop_building_id"] = ref_id
@@ -359,7 +359,7 @@ func _test_harvester_asymmetry_and_commands(
 	bus.flush(1)
 	_check(rm.get_harvester_state(ph_id) == "seeking_ore", "CommandBus harvest_patch directs Phase Harvester to Gem field")
 
-	var ph_entry: Dictionary = rm._ensure_harvester_entry(ph)
+	var ph_entry: Dictionary = rm.call("_ensure_harvester_entry", ph)
 	ph_entry["cargo"] = 180.0
 	bus.enqueue("force_dump", "aegis_alliance", {"unit_ids": [ph_id], "building_id": ref_id})
 	bus.flush(2)

@@ -107,9 +107,9 @@ func _run_all() -> void:
 	# 4. IsometricRenderer: 16-dir index helper & Stage 16 metrics
 	var renderer := IsometricRenderer.new()
 	root.add_child(renderer)
-	_check(renderer._angle_to_dir16(0.0) == 0, "dir16 maps 0 rad to index 0")
-	_check(renderer._angle_to_dir16(PI * 0.5) == 4, "dir16 maps PI/2 rad to index 4")
-	_check(renderer._angle_to_dir16(PI) == 8, "dir16 maps PI rad to index 8")
+	_check(int(renderer.call("_angle_to_dir16", 0.0)) == 0, "dir16 maps 0 rad to index 0")
+	_check(int(renderer.call("_angle_to_dir16", PI * 0.5)) == 4, "dir16 maps PI/2 rad to index 4")
+	_check(int(renderer.call("_angle_to_dir16", PI)) == 8, "dir16 maps PI rad to index 8")
 	var rstats: Dictionary = renderer.get_render_stats()
 	_check(
 		rstats.has("split_turret_ready")

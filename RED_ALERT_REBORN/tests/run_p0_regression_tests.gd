@@ -179,7 +179,7 @@ func _test_p0_2_naval_rendering_classification(reg: Node, world: WorldManager, u
 
 
 func _test_p0_3_production_refund_and_producer(
-	reg: Node,
+	_reg: Node,
 	gm: Node,
 	world: WorldManager,
 	um: UnitManager,
@@ -385,7 +385,7 @@ func _test_p0_6_visibility_targeting_harvester_transport(
 	if b_id > 0:
 		bm.garrison_unit(b_id, g_inf, um)
 		var g_iso: Vector2 = world.grid_to_iso(um.get_unit(g_inf)["pos"]) + Vector2(0.0, -14.0)
-		var picked: Dictionary = sel._pick_unit(g_iso)
+		var picked: Dictionary = sel.call("_pick_unit", g_iso)
 		_check(picked.is_empty() or int(picked.get("id", -1)) != g_inf, "P0.6 garrisoned unit is excluded from _pick_unit")
 
 	# select_idle_harvester must skip busy harvesters and return false when none are idle

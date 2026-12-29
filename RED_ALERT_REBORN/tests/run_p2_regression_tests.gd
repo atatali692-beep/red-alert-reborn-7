@@ -207,7 +207,7 @@ func _test_ai_filters_and_footprints(
 	var nav_id: int = units.spawn_unit("iron_patrol_boat", Vector2i(22, 11), ef)
 	var inf_ef: int = units.spawn_unit("iron_conscript", Vector2i(21, 10), ef)
 	var squad_buf: Array[int] = []
-	ai._collect_alive_units(ef, squad_buf)
+	ai.call("_collect_alive_units", ef, squad_buf)
 	_assert_true(
 		squad_buf.has(inf_ef) and not squad_buf.has(harv_id) and not squad_buf.has(nav_id),
 		"AI ground squad excludes harvester and naval patrol boat"
@@ -231,7 +231,7 @@ func _test_ai_filters_and_footprints(
 		"AI assess_threat ignores embarked passenger outside threat radius"
 	)
 
-	var fp_wf: Vector2i = ai._get_building_footprint("aegis_war_factory", Vector2i(2, 2))
+	var fp_wf: Vector2i = ai.call("_get_building_footprint", "aegis_war_factory", Vector2i(2, 2))
 	_assert_true(
 		fp_wf == Vector2i(3, 2),
 		"AI reads actual 3x2 footprint for aegis_war_factory"

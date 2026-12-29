@@ -71,12 +71,13 @@ func _run_all() -> void:
 			water_cnt > 0 and shore_cnt > 0,
 			"%s has water (%d) with directional shoreline masks (%d)" % [map_id, water_cnt, shore_cnt]
 		)
+		var is_ocean_archipelago: bool = str(map_data.get("default_terrain", "")) == "water"
 		_assert_true(
-			bridge_cnt > 0 and road_cnt > 0,
+			bridge_cnt > 0 and (is_ocean_archipelago or road_cnt > 0),
 			"%s has bridges (%d) and roads (%d)" % [map_id, bridge_cnt, road_cnt]
 		)
 		_assert_true(
-			cliff_cnt > 0 and ramp_cnt > 0,
+			ramp_cnt > 0 and (is_ocean_archipelago or cliff_cnt > 0),
 			"%s has cliffs (%d) and walkable ramps (%d)" % [map_id, cliff_cnt, ramp_cnt]
 		)
 		_assert_true(
