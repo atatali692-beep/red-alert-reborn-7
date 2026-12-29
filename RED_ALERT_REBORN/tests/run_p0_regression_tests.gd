@@ -85,6 +85,7 @@ func _run_all() -> void:
 	bm.set_dependencies(reg)
 	root.add_child(bm)
 	var rm := ResourceManager.new()
+	rm.set_dependencies(gm)
 	root.add_child(rm)
 	var prod := ProductionManager.new()
 	prod.set_dependencies(reg)
@@ -190,13 +191,14 @@ func _test_p0_3_production_refund_and_producer(
 	world.build_stage1_map(32, 32)
 	um.clear()
 	bm.clear()
-	prod.clear()
+	prod.reset()
 	_prod_failed_events.clear()
+	rm.reset(world, 5000, "aegis_alliance", "iron_pact")
 	gm.set("credits", 5000)
 
-	bm.place_building("aegis_command_hub", Vector2i(6, 6), "aegis_alliance", world)
-	bm.place_building("aegis_power_core", Vector2i(10, 6), "aegis_alliance", world)
-	bm.place_building("aegis_radar_dome", Vector2i(13, 6), "aegis_alliance", world)
+	bm.spawn_building("aegis_command_hub", Vector2i(6, 6), world, "aegis_alliance")
+	bm.spawn_building("aegis_power_core", Vector2i(10, 6), world, "aegis_alliance")
+	bm.spawn_building("aegis_radar_dome", Vector2i(13, 6), world, "aegis_alliance")
 
 	# Radar satisfies aegis_artillery prerequisite, but without a War Factory queueing must fail.
 	_check(
@@ -204,20 +206,20 @@ func _test_p0_3_production_refund_and_producer(
 		"P0.3 rejects unit when prereq exists but producer building is missing"
 	)
 
-	var wf_id: int = bm.place_building("aegis_war_factory", Vector2i(6, 11), "aegis_alliance", world)
+	var wf_id: int = bm.spawn_building("aegis_war_factory", Vector2i(6, 11), world, "aegis_alliance")
 	_check(wf_id > 0 and prod.can_queue_item("vehicle", "aegis_artillery", "aegis_alliance", bm), "P0.3 allows unit once producer building exists")
 
 	var cost_v: int = prod.get_effective_item_cost("vehicle", "aegis_artillery", "aegis_alliance", bm)
 	_check(prod.queue_item("vehicle", "aegis_artillery", "aegis_alliance", bm), "P0.3 queues aegis_artillery")
 	var start_cr: int = int(gm.get("credits"))
-	prod.step(0.5, bm, um, rm, world)
+	prod.step(0.5, world, um, bm, rm)
 	var after_spend: int = int(gm.get("credits"))
 	var spent_so_far: int = start_cr - after_spend
 	_check(spent_so_far > 0 and cost_v > 0, "P0.3 drains credits while producing unit")
 
 	# Destroy producer mid-production: queue must cancel and refund spent credits immediately.
 	bm.apply_damage(wf_id, 99999.0, um, world)
-	prod.step(0.1, bm, um, rm, world)
+	prod.step(0.1, world, um, bm, rm)
 	var refunded_cr: int = int(gm.get("credits"))
 	_check(refunded_cr >= start_cr - 1, "P0.3 refunds spent credits when producer is destroyed mid-queue")
 	_check(not _prod_failed_events.is_empty(), "P0.3 emits production_failed on lost producer")
@@ -278,7 +280,7 @@ func _test_p0_5_touch_controls(
 		_check(p_ret > 0 and bm.find_hq_building("aegis_alliance").is_empty(), "P0.5 touch Pack HQ packs back into MCV")
 
 	# Gate toggle
-	var gate_id: int = bm.place_building("aegis_gate", Vector2i(14, 10), "aegis_alliance", world)
+	var gate_id: int = bm.spawn_building("aegis_gate", Vector2i(14, 10), world, "aegis_alliance")
 	if gate_id > 0:
 		var g_b: Dictionary = bm.get_building(gate_id)
 		var was_open: bool = bool(g_b.get("gate_open", false))
@@ -289,7 +291,7 @@ func _test_p0_5_touch_controls(
 		_check(bool(bm.get_building(gate_id).get("gate_open", false)) != was_open, "P0.5 touch Gate toggle flips gate_open state")
 
 	# Garrison / Ungarrison
-	var civ_id: int = bm.place_building("civ_bunker_house", Vector2i(18, 10), "neutral", world)
+	var civ_id: int = bm.spawn_building("civ_bunker_house", Vector2i(18, 10), world, "neutral")
 	var inf_id: int = um.spawn_unit("aegis_striker", Vector2i(18, 13), "aegis_alliance")
 	if civ_id > 0:
 		um.clear_selection()
@@ -334,7 +336,7 @@ func _test_p0_5_touch_controls(
 	_check(int(um.get_unit(pa_id).get("inside_transport", -1)) == -1, "P0.5 infantry disembarked from transport")
 
 	# Sell building ejects garrison safely using units & world args
-	var sell_b_id: int = bm.place_building("aegis_barracks", Vector2i(4, 24), "aegis_alliance", world)
+	var sell_b_id: int = bm.spawn_building("aegis_barracks", Vector2i(4, 24), world, "aegis_alliance")
 	if sell_b_id > 0:
 		bm.clear_selection()
 		bm.get_building(sell_b_id)["selected"] = true
@@ -380,7 +382,7 @@ func _test_p0_6_visibility_targeting_harvester_transport(
 	_check(float(um.get_unit(enemy_pass)["hp"]) == pass_hp0, "P0.6 chain-arc skips embarked passenger")
 
 	# Garrisoned infantry must NOT be pickable via _pick_unit
-	var b_id: int = bm.place_building("civ_bunker_house", Vector2i(20, 10), "neutral", world)
+	var b_id: int = bm.spawn_building("civ_bunker_house", Vector2i(20, 10), world, "neutral")
 	var g_inf: int = um.spawn_unit("aegis_striker", Vector2i(20, 12), "aegis_alliance")
 	if b_id > 0:
 		bm.garrison_unit(b_id, g_inf, um)

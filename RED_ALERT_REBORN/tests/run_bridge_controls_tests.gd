@@ -37,8 +37,6 @@ func _run_all() -> void:
 		root.add_child(n)
 	units.set_dependencies(reg, gm)
 	buildings.set_dependencies(reg)
-	projectiles.set_dependencies(reg)
-	combat.set_dependencies(reg)
 	bus.set_dependencies(world, units, buildings, null, null, effects)
 
 	world.build_stage1_map(32, 32)
